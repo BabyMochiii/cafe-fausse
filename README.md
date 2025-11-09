@@ -1,55 +1,125 @@
-# Café Fausse — Full-stack Web App (React + Flask)
+# Cafe Fausse
 
-This repository contains a **front-end React application** (`/client`) and a **back-end Flask API** (`/server`) that together implement the features described in the Café Fausse SRS: Home, Menu, Reservations, About, Gallery, Newsletter.
+Cafe Fausse is a fully responsive restaurant website built with **React** (front-end) and **Flask/Python** (back-end) with a **PostgreSQL** database. The website allows users to browse the menu, view galleries, read about the restaurant, make reservations, and subscribe to a newsletter.  
 
-## Quick overview
+The design emphasizes elegance and responsiveness, adapting seamlessly to mobile and desktop screens.  
 
-- Front-end: React (in `/client`)
-  - Run locally:
-    ```bash
-    cd client
-    npm install
-    npm start
-    ```
-  - Build for production:
-    ```bash
-    npm run build
-    ```
-  - The `package.json` contains a `"proxy": "http://localhost:5000"` so the React dev server will forward API calls to the Flask backend when both are running locally.
+---
 
-- Back-end: Flask + SQLAlchemy (in `/server`)
-  - Uses SQLite by default for quick local setup. To use PostgreSQL set `DATABASE_URL` environment variable (e.g. `postgresql://user:pass@host:port/dbname`).
-  - Run locally:
-    ```bash
-    cd server
-    python3 -m venv venv
-    source venv/bin/activate   # Windows: venv\Scripts\activate
-    pip install -r requirements.txt
-    export FLASK_APP=app.py
-    export FLASK_ENV=development
-    flask run
-    ```
-  - Endpoints:
-    - `POST /api/reservations` → JSON payload `{ "name","email","phone","time_slot","guests" }`
-    - `POST /api/newsletter`  → JSON payload `{ "email" }`
+## Features
 
-## Images
-I left clear TODO comments in the front-end components showing where to place your images (e.g. `public/assets/home-hero.jpg`). Place your images inside `client/public/assets/` and update names if needed.
+- Responsive layout with a cream and gold color palette
+- Menu section with starters, main courses, desserts, and beverages
+- Gallery and About sections
+- Reservation system:
+  - Users can select a time slot
+  - Automatic assignment of a random table (30 tables total)
+  - Prevents overbooking and suggests alternative slots
+- Newsletter signup with backend integration
+- Data persistence with PostgreSQL
 
-## Notes about GitHub Pages
-- GitHub Pages can only serve static content. To publish the front-end, run `npm run build` in `/client` then push the `build/` folder to a GitHub Pages branch or use `gh-pages` npm package. The README inside `/client` contains an example approach.
+---
 
-## Folder structure
-```
+## Project Structure
 cafe-fausse/
-  client/      # React app scaffold
-  server/      # Flask API
-  README.md
-  .gitignore
-```
+├── client/ # React front-end
+│ ├── public/
+│ └── src/
+├── server/ # Flask back-end
+│ ├── app.py
+│ ├── models.py
+│ └── requirements.txt
+├── .gitignore
+└── README.md
 
-If you want, I can:
-- Create the GitHub repository for you (I will provide the commands you can run), or
-- Walk you through deploying the front-end to GitHub Pages and the back-end to a service (Heroku, Render, Fly, etc.).
+---
 
-Enjoy — the app is scaffolded and ready; you only need to install dependencies and add your images.
+## Prerequisites
+
+- **Node.js** and **npm** (for React front-end)  
+  Install from [https://nodejs.org/](https://nodejs.org/)
+- **Python 3.8+** (for Flask back-end)  
+  Install from [https://www.python.org/](https://www.python.org/)
+- **PostgreSQL** (for database)  
+  Install from [https://www.postgresql.org/](https://www.postgresql.org/)
+
+---
+
+## Setup Instructions
+
+### 1. Clone the repository
+git clone https://github.com/BabyMochiii/cafe-fausse.git
+cd cafe-fausse
+
+### 2. Backend Setup (Flask + PostgreSQL)
+
+Navigate to the server folder:
+
+- cd server
+
+Create a virtual environment and activate it:
+
+Windows (CMD):
+python -m venv venv
+venv\Scripts\activate
+
+macOS/Linux:
+python3 -m venv venv
+source venv/bin/activate
+
+
+Install dependencies: pip install -r requirements.txt
+
+Configure PostgreSQL:
+
+- Create a database named cafe_fausse.
+- Create a user, e.g., cafe_user, with a password.
+- Update DATABASE_URL in app.py:
+- DATABASE_URL = 'postgresql://cafe_user:yourpassword@localhost:5432/cafe_fausse'
+
+Initialize the database: python app.py
+This will create the customers and reservations tables.
+
+Run the Flask server: python app.py
+
+The backend will be available at http://127.0.0.1:5000.
+
+### 3. Frontend Setup (React)
+
+Open a new terminal and navigate to the client folder: cd client
+Install dependencies: npm install
+Start the React development server: npm start
+
+The front-end will open in your browser at http://localhost:3000.
+
+### Note: Make sure the Flask backend is running first, otherwise form submissions will not work.
+
+### 4. Testing the Website
+Reservations:
+- Go to the “Reservations” page.
+- Fill in the form with a name, email, phone, and time slot.
+- Click “Reserve.”
+
+If the time slot is fully booked, an error will appear prompting you to select another slot.
+For testing, try submitting multiple reservations for the same time to see conflict handling.
+
+Newsletter Signup:
+
+- Go to the “Newsletter” section.
+- Enter an email and click “Subscribe.”
+- Confirm that the success message appears and that subscribing again does not break the system.
+
+Menu, Gallery, About Pages:
+
+- Check images, spacing, and responsiveness on mobile and desktop.
+- Ensure the layout stays elegant and visually appealing on all screen sizes.
+
+Notes
+
+Sensitive credentials such as database passwords should be handled via environment variables in production.
+The website is fully responsive and tested for both mobile and desktop viewports.
+The system automatically assigns random tables for reservations and prevents double-booking.
+
+License
+
+This project is for educational purposes and submitted as part of a web development assignment.
